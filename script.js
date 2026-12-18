@@ -1,24 +1,13 @@
-// フェードインの処理
-const fadeElems = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.1
-});
+// オープニング右上のタイムコード。ページを開いてからの時間を数える
+const tc = document.getElementById('tc');
+const start = performance.now();
+const pad = (n) => String(n).padStart(2, '0');
 
-fadeElems.forEach(el => observer.observe(el));
+const tick = () => {
+  const s = Math.floor((performance.now() - start) / 1000);
+  tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+};
 
-// ページトップへ戻るボタン
-const toTopBtn = document.getElementById('toTop');
-window.addEventListener('scroll', () => {
-  toTopBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
-});
-
-toTopBtn.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(tick, 1000);
+}

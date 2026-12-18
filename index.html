@@ -2,109 +2,176 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>ポートフォリオ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>misaki sakurama ｜ portfolio</title>
+  <meta name="description" content="Webデザイナー・コーダー 櫻間美咲のポートフォリオ。つくったものとできることをまとめています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <script defer src="script.js"></script>
-  <style>
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background: linear-gradient(to bottom, #f0fdfc, #ffffff);
-      transition: background-color 0.3s;
-    }
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.6s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .to-top-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #00796b;
-      color: white;
-      border: none;
-      padding: 0.7em 1em;
-      border-radius: 30px;
-      cursor: pointer;
-      display: none;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-  </style>
 </head>
 <body>
-  <header>
-    <h1>Portfolio</h1>
-    <p>Webデザイナー（アシスタント）・コーダー志望</p>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <!-- フィルムの粒子（全体にうっすら重ねる） -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="title" href="#top">misaki sakurama</a>
+    <nav aria-label="ページ内リンク">
+      <ul class="nav">
+        <li><a href="#works">works</a></li>
+        <li><a href="#credits">credits</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <section id="about" class="fade-in">
-    <h2>自己紹介</h2>
-    <p>櫻間美咲と申します。HTML/CSSを中心にWeb制作を学んでおり、実務での経験も活かしながら、シンプルで見やすいコーディングを心がけています。</p>
-  </section>
+  <main id="main">
+    <!-- オープニング：晴れた日の光 -->
+    <section class="opening" id="top" aria-label="オープニング">
+      <div class="frame">
+        <div class="sky" aria-hidden="true">
+          <span class="bokeh b1"></span>
+          <span class="bokeh b2"></span>
+          <span class="bokeh b3"></span>
+          <span class="bokeh b4"></span>
+          <span class="bokeh b5"></span>
+          <span class="leak"></span>
+        </div>
+        <h1 class="title-card">
+          <span class="tc-en">a portfolio by</span>
+          <span class="tc-name">櫻間美咲</span>
+        </h1>
+        <p class="subtitle"><span>見やすくて</span> <span>あとから直しやすいサイトを</span> <span>つくっています。</span></p>
+        <p class="timecode" aria-hidden="true"><span id="tc">00:00:00</span></p>
+      </div>
+      <p class="scroll-cue" aria-hidden="true">scroll</p>
+    </section>
 
-  <section id="works">
-    <h2>制作実績</h2>
+    <!-- 作品：シーンごとに -->
+    <section class="works" id="works" aria-labelledby="h-works">
+      <h2 class="chapter" id="h-works"><span class="chapter-en">works</span>つくったもの</h2>
 
-    <div class="work-item fade-in">
-      <h3>大塚商会 製品紹介サイト</h3>
-      <img src="images/otsuka-shokai.png" alt="コーポレートサイト" width="300">
-      <ul>
-        <li>使用技術：HTML</li>
-        <li>制作期間：平均 約1.5時間</li>
-        <li>担当：コーディング・テスト・本番環境反映</li>
-      </ul>
-      <p>各コンテンツの本文部分やローカルナビ、共通パーツのレイアウト実装を行いました。</p>
-      <a href="https://www.otsuka-shokai.co.jp/products/" target="_blank">▶ サイトを見る</a>
-    </div>
+      <article class="scene">
+        <p class="scene-no">scene 1　2026</p>
+        <a class="still" href="https://kuronekotanteisha.com/" target="_blank" rel="noopener">
+          <img src="images/kuroneko.jpg" alt="くろねこ探偵社のトップページ" width="790" height="584">
+        </a>
+        <p class="caption">はじめて ひとりで まるごと つくったサイト。</p>
+        <div class="scene-body">
+          <h3 class="scene-title">くろねこ探偵社</h3>
+          <p>探偵事務所のサイトを、ヒアリングから設計、デザイン、コーディング、公開までひとりで担当しました。依頼者さんはITが得意ではないので、ヒアリングはLINEで記入式のフォーマットを送って進めました。印刷して手書きで届く修正をひとつずつ反映しながら、調査内容ごとのページや対応エリアのページを増やしてきました。</p>
+          <dl class="spec">
+            <dt>担当</dt><dd>ヒアリング、設計、デザイン、コーディング、SEO、公開設定、運用</dd>
+            <dt>技術</dt><dd>HTML / CSS / JavaScript / Cloudflare Workers / microCMS</dd>
+            <dt>そのほか</dt><dd>独自ドメインとDNSの設定、問い合わせ導線、広告の計測タグ設置。コラムを依頼者さんが自分で更新できる仕組みを準備中です。</dd>
+          </dl>
+          <a class="watch" href="https://kuronekotanteisha.com/" target="_blank" rel="noopener">サイトを見る</a>
+        </div>
+      </article>
 
-    <div class="work-item fade-in">
-      <h3>CADJapan（キャドジャパン）</h3>
-      <img src="images/cadjapan.png" alt="CADJapan" width="300">
-      <ul>
-        <li>使用技術：HTML</li>
-        <li>制作期間：平均 約1.5時間</li>
-        <li>担当：コーディング・テスト・本番環境反映</li>
-      </ul>
-      <p>各コンテンツの本文やローカルナビ、構造パーツを実装しました。</p>
-      <a href="https://www.cadjapan.com/" target="_blank">▶ サイトを見る</a>
-    </div>
+      <article class="scene">
+        <p class="scene-no">scene 2</p>
+        <a class="still still-wide" href="https://www.otsuka-shokai.co.jp/products/" target="_blank" rel="noopener">
+          <img src="images/otsuka-shokai.png" alt="大塚商会 製品紹介サイト" width="960" height="294" loading="lazy">
+        </a>
+        <p class="caption">たくさんのページの 本文と部品を ひとつずつ。</p>
+        <div class="scene-body">
+          <h3 class="scene-title">大塚商会 製品紹介サイト</h3>
+          <p>各コンテンツの本文やローカルナビ、共通パーツのレイアウトを実装しました。</p>
+          <dl class="spec">
+            <dt>担当</dt><dd>コーディング、テスト、本番環境への反映</dd>
+            <dt>技術</dt><dd>HTML</dd>
+            <dt>期間</dt><dd>平均 約1.5時間</dd>
+          </dl>
+          <a class="watch" href="https://www.otsuka-shokai.co.jp/products/" target="_blank" rel="noopener">サイトを見る</a>
+        </div>
+      </article>
 
-    <div class="work-item fade-in">
-      <h3>ERPナビ</h3>
-      <img src="images/erpnavi.png" alt="ERPnavi" width="300">
-      <ul>
-        <li>使用技術：HTML</li>
-        <li>制作期間：1.5時間〜1日程度</li>
-        <li>担当：コーディング・テスト・本番環境反映</li>
-      </ul>
-      <p>レスポンシブ対応も含め、本文と部品のコーディングを担当しました。</p>
-      <a href="https://www.otsuka-shokai.co.jp/erpnavi/?oiid=en;top_logo" target="_blank">▶ サイトを見る</a>
-    </div>
+      <article class="scene">
+        <p class="scene-no">scene 3</p>
+        <a class="still still-wide" href="https://www.cadjapan.com/" target="_blank" rel="noopener">
+          <img src="images/cadjapan.png" alt="CADJapan" width="1300" height="460" loading="lazy">
+        </a>
+        <div class="scene-body">
+          <h3 class="scene-title">CADJapan（キャドジャパン）</h3>
+          <p>各コンテンツの本文やローカルナビ、構造パーツを実装しました。</p>
+          <dl class="spec">
+            <dt>担当</dt><dd>コーディング、テスト、本番環境への反映</dd>
+            <dt>技術</dt><dd>HTML</dd>
+            <dt>期間</dt><dd>平均 約1.5時間</dd>
+          </dl>
+          <a class="watch" href="https://www.cadjapan.com/" target="_blank" rel="noopener">サイトを見る</a>
+        </div>
+      </article>
 
-    <div class="work-item fade-in">
-  <h3>DMMチャットブーストCV</h3>
-  <img src="images/chatboost_mock.png" alt="LINEチャットUIモック画像" width="300">
-  <ul>
-    <li>使用技術：YAML（チャットシナリオ構築）</li>
-    <li>制作期間：1.5時間〜5日程度</li>
-    <li>担当範囲：会話設計のコーディング・テスト・本番反映</li>
-  </ul>
-  <p>CV向上を目的としたLINEチャットボットの会話設計をYAML形式で実装しました。  
-     ユーザーの選択肢や導線設計に配慮し、企業ごとの仕様に合わせた実装を担当。</p>
-  <a href="https://line.me/R/ti/p/@674cpzcv" target="_blank">▶ LINEで確認する</a>
-</div>
+      <article class="scene">
+        <p class="scene-no">scene 4</p>
+        <a class="still still-wide" href="https://www.otsuka-shokai.co.jp/erpnavi/" target="_blank" rel="noopener">
+          <img src="images/erpnavi.png" alt="ERPナビ" width="1200" height="450" loading="lazy">
+        </a>
+        <div class="scene-body">
+          <h3 class="scene-title">ERPナビ</h3>
+          <p>レスポンシブ対応を含めて、本文と部品のコーディングを担当しました。</p>
+          <dl class="spec">
+            <dt>担当</dt><dd>コーディング、テスト、本番環境への反映</dd>
+            <dt>技術</dt><dd>HTML</dd>
+            <dt>期間</dt><dd>1.5時間〜1日程度</dd>
+          </dl>
+          <a class="watch" href="https://www.otsuka-shokai.co.jp/erpnavi/" target="_blank" rel="noopener">サイトを見る</a>
+        </div>
+      </article>
 
-  </section>
+      <article class="scene">
+        <p class="scene-no">scene 5</p>
+        <a class="still still-tall" href="https://line.me/R/ti/p/@674cpzcv" target="_blank" rel="noopener">
+          <img src="images/chatboost_mock.png" alt="LINEチャットの画面イメージ" width="1024" height="1536" loading="lazy">
+        </a>
+        <p class="caption">迷わず選べる 会話の道すじを考える。</p>
+        <div class="scene-body">
+          <h3 class="scene-title">DMMチャットブーストCV</h3>
+          <p>CVを上げるためのLINEチャットボットの会話をYAMLで実装しました。ユーザーが迷わず選べる選択肢と導線を考えながら、企業ごとの仕様に合わせて組み立てています。</p>
+          <dl class="spec">
+            <dt>担当</dt><dd>会話設計のコーディング、テスト、本番反映</dd>
+            <dt>技術</dt><dd>YAML（チャットシナリオ構築）</dd>
+            <dt>期間</dt><dd>1.5時間〜5日程度</dd>
+          </dl>
+          <a class="watch" href="https://line.me/R/ti/p/@674cpzcv" target="_blank" rel="noopener">LINEで見る</a>
+        </div>
+      </article>
+    </section>
 
-  <footer>
-    <p>© 2025 1ua1ea. All rights reserved.</p>
+    <!-- エンドクレジット：自己紹介とできること -->
+    <section class="credits" id="credits" aria-labelledby="h-credits">
+      <h2 class="chapter" id="h-credits"><span class="chapter-en">credits</span>わたしのこと</h2>
+
+      <div class="about">
+        <p>櫻間美咲です。Webサイトのコーディングをしています。</p>
+        <p>企業サイトのコーディングからテスト、本番への反映までを担当してきました。チャットボットの会話をYAMLで組み立てる仕事もしていました。いまはIT企業でCS・デリバリーの仕事をしていて、AIエージェントの設定や構築、FAQの整備、データの集計と分析を担当しています。</p>
+        <p>見る人が迷わないこと。あとから触る人が困らないこと。いつもそれを気にかけてつくっています。</p>
+      </div>
+
+      <dl class="roll">
+        <div><dt>coding</dt><dd>HTML / CSS / JavaScript<br>レスポンシブ対応<br>YAMLでのチャットシナリオ構築</dd></div>
+        <div><dt>publishing</dt><dd>Cloudflare（Workers・DNS）<br>GitHub Pages<br>独自ドメインの設定</dd></div>
+        <div><dt>running</dt><dd>microCMS<br>広告の計測タグ設置</dd></div>
+        <div><dt>at work</dt><dd>AIエージェントの設定・構築<br>FAQの整備<br>データの集計・分析</dd></div>
+        <div><dt>with people</dt><dd>専門用語を使わないヒアリング</dd></div>
+      </dl>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="h-contact">
+      <h2 class="visually-hidden" id="h-contact">連絡先</h2>
+      <p class="to-be">to be continued</p>
+      <p>ご連絡はGitHubからお願いします。</p>
+      <a class="watch" href="https://github.com/1ua1ea" target="_blank" rel="noopener">GitHubを開く</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 1ua1ea</p>
   </footer>
-
-  <button class="to-top-btn" id="toTop">↑</button>
 </body>
 </html>
